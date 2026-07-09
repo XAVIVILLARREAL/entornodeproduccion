@@ -1,0 +1,19 @@
+﻿# ==========================================
+# ­ƒƒª Chatwoot + ERP Bridge (lightweight)
+# ==========================================
+# Aplica cambios m├¡nimos en buildtime y delega los patches
+# cr├¡ticos a RUNTIME (entrypoint script).
+# Esto reduce el footprint del build y previene OOM durante redespliegues.
+
+FROM chatwoot/chatwoot:v4.14.1-ce
+
+# Copiar bridge bundles + vueapp al build (respaldo si el montaje runtime falla)
+COPY dist-erp-bridge /app/public/erp-bridge
+COPY dist-sidecar /app/public/sidecar
+COPY vueapp.html.erb /app/views/layouts/vueapp.html.erb
+# Script de patches para runtime (session_store, etc.)
+COPY scripts/chatwoot-runtime-patches.sh /docker-entrypoint.d/99-erp-patches.sh
+RUN chmod +x /docker-entrypoint.d/99-erp-patches.sh
+
+EXPOSE 3000
+CMD ["sh", "-c", "bundle exec rails db:chatwoot_prepare && bundle exec rails s -p 3000 -b 0.0.0.0"]

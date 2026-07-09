@@ -1,0 +1,2 @@
+$r = Invoke-RestMethod -Uri 'https://mcp-server.xtremediagnostics.com/shell/exec?cmd=docker%20exec%20supabase-full-db-motor%20psql%20-U%20postgres%20-d%20postgres%20-t%20-A%20-c%20%22SELECT%20foto_recibo%2C%20COUNT(*)%20FROM%20public.compras_ebay%20GROUP%20BY%201%20ORDER%20BY%202%20DESC%3B%22' -Method GET -Headers @{'X-API-Key'='xtreme-god-v3-8f2d9a1b4c'} -TimeoutSec 30
+Write-Host $r.stdout

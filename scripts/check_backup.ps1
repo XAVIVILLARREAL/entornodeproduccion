@@ -1,0 +1,2 @@
+$r = Invoke-RestMethod -Uri 'https://mcp-server.xtremediagnostics.com/shell/exec?cmd=docker%20exec%20ebay_stealth_bot%20ls%20-la%20/app/*.bak%202>/dev/null%20||%20ls%20-la%20/tmp/*.py%202>/dev/null%20||%20echo%20%22no%20backup%22' -Method GET -Headers @{'X-API-Key'='xtreme-god-v3-8f2d9a1b4c'} -TimeoutSec 30
+Write-Host $r.stdout

@@ -1,0 +1,140 @@
+# docker-compose.override.yml — Adaptaciones para Docker Desktop LOCAL
+# Este archivo se fusiona con docker-compose.yml cuando corres `docker compose up`.
+# Contiene TODOS los ajustes necesarios para que el stack corra en local sin
+# depender de Cloudflare tunnel, IPs remotas, ni credenciales de producción.
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║ 1. SERVICIOS DESHABILITADOS EN LOCAL                                     ║
+# ║    Estos servicios no tienen sentido en Docker Desktop sin setup extra:   ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+# Cloudflare tunnel — no exponer local a internet
+# (definido como `profiles: [local-disabled]` para que se pueda activar con
+#  `docker compose --profile local-disabled up` si el usuario lo necesita)
+x-tunnel-disabled: &tunnel-disabled
+  profiles: ["never"]
+
+x-watchtower-disabled: &watchtower-disabled
+  profiles: ["never"]
+
+# Backup a pCloud — no aplica en local
+x-backup-disabled: &backup-disabled
+  profiles: ["never"]
+
+# ebay-bot — requiere Chrome + setup externo
+x-ebay-disabled: &ebay-disabled
+  profiles: ["never"]
+
+services:
+  # ── Deshabilitar tunnel (no se necesita exponer a internet en local) ──
+  tunnel:
+    <<: *tunnel-disabled
+
+  # ── Deshabilitar watchtower (no auto-update en local) ──
+  watchtower-chatwoot:
+    <<: *watchtower-disabled
+
+  # ── Deshabilitar backup-manager (no aplica en local) ──
+  backup-manager:
+    <<: *backup-disabled
+
+  # ── Deshabilitar ebay-bot (opcional, requiere Chrome) ──
+  ebay-bot:
+    <<: *ebay-disabled
+
+  # ╔══════════════════════════════════════════════════════════════════════╗
+  # ║ 2. ADAPTACIONES DE SERVICIOS                                         ║
+  # ╚══════════════════════════════════════════════════════════════════════╝
+
+  # nginx — acceso al ERP via http://localhost (proxy a erp-app)
+  nginx:
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:3101:3101"
+
+  # erp-app — bind a 127.0.0.1 para no exponer a la LAN accidentalmente
+  erp-app:
+    # Ports deshabilitados temporalmente por conflicto TIME_WAIT en Windows
+    expose:
+      - "5010"
+    # Quitar el mount del docker socket en local (menos riesgo)
+    # Si necesitas el docker socket para debugging, descomenta la línea
+    # volumes:
+    #   - /var/run/docker.sock:/var/run/docker.sock
+
+  # postgrest — bind a 127.0.0.1 (no exponer a LAN)
+  postgrest:
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  # minio — bind a 127.0.0.1 (S3 API no debe estar expuesto)
+  minio:
+    ports:
+      - "127.0.0.1:19002:9000"
+      - "127.0.0.1:19003:9001"
+
+  # sales-agent — bind a 127.0.0.1
+  sales-agent:
+    ports:
+      - "127.0.0.1:8100:8100"
+
+  # agent-valkey — bind a 127.0.0.1
+  agent-valkey:
+    ports:
+      - "127.0.0.1:6380:6379"
+
+  # xtreme-bridge (Modo Dios) — bind a 127.0.0.1 (no exponer)
+  xtreme-bridge:
+    ports:
+      - "127.0.0.1:8002:8002"
+    environment:
+      - API_KEY=${MCP_API_KEY}
+    # Quitar el mount del docker socket en local por defecto
+    # volumes:
+    #   - /var/run/docker.sock:/var/run/docker.sock
+
+  # chatwoot-web — quitar docker socket mount en local + exponer puerto
+  chatwoot-web:
+    ports:
+      - "${CHATWOOT_PORT:-3100}:3000"
+    environment:
+      - WEB_CONCURRENCY=2
+      - RAILS_MAX_THREADS=5
+    # Remover dependencia de sales-agent que puede no estar listo
+    command: |
+      sh -c "rm -f /app/tmp/pids/server.pid && mkdir -p /app/public/erp-bridge && cp -r /tmp/erp-bridge/* /app/public/erp-bridge/ || true; cp /tmp/vueapp.html.erb /app/app/views/layouts/vueapp.html.erb || true; bundle exec rails db:chatwoot_prepare && redis-cli -h chatwoot-redis -n 1 DEL alfred:CHATWOOT_INSTALLATION_ONBOARDING 2>/dev/null; bundle exec rails s -p 3000 -b 0.0.0.0"
+
+  chatwoot-worker:
+    command: |
+      sh -c "mkdir -p /app/public/erp-bridge && cp -r /tmp/erp-bridge/* /app/public/erp-bridge/ || true; cp /tmp/vueapp.html.erb /app/app/views/layouts/vueapp.html.erb || true; bundle exec sidekiq -C config/sidekiq.yml"
+
+  # ╔══════════════════════════════════════════════════════════════════════╗
+  # ║ 3. VOLÚMENES CON NOMBRES LOCALES (no chocar con prod)                ║
+  # ╚══════════════════════════════════════════════════════════════════════╝
+  # En prod los volúmenes tienen `name:` hardcodeado con prefijo
+  # `compose-compress-primary-pixel-j3w4i4_`. Aquí sobreescribimos para que
+  # local use el project name `xtreme-local`.
+
+volumes:
+  erp-db-data:
+    name: xtreme-local_erp-db-data
+  erp-minio-data:
+    name: xtreme-local_erp-minio-data
+  chatwoot-redis-data:
+    name: xtreme-local_chatwoot-redis-data
+  evolution-instances:
+    name: xtreme-local_evolution-instances
+  evolution-store:
+    name: xtreme-local_evolution-store
+  evolution-redis-data:
+    name: xtreme-local_evolution-redis-data
+  evolution-rabbitmq-data:
+    name: xtreme-local_evolution-rabbitmq-data
+  agent-valkey-data:
+    name: xtreme-local_agent-valkey-data
+  chrome-browser-data:
+    name: xtreme-local_chrome-browser-data
+  activepieces-cache:
+    name: xtreme-local_activepieces-cache
+  activepieces-redis-data:
+    name: xtreme-local_activepieces-redis-data

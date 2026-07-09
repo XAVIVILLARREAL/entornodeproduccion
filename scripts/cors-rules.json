@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "id": "allow-all",
+      "allowedOrigins": ["*"],
+      "allowedMethods": ["GET", "HEAD", "PUT", "POST", "DELETE"],
+      "allowedHeaders": ["*"],
+      "exposeHeaders": ["Access-Control-Allow-Origin", "Content-Type", "content-type"],
+      "maxAgeSeconds": 3600
+    }
+  ]
+}

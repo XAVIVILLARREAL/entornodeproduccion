@@ -1,0 +1,29 @@
+FROM alpine:latest
+
+# Instalar dependencias necesarias (PostgreSQL client, MinIO client, tar)
+RUN apk add --no-cache \
+    ca-certificates \
+    postgresql-client \
+    curl \
+    bash \
+    tar \
+    gzip
+
+# Instalar el cliente de MinIO (mc) - redirect seguido con -L
+RUN curl -L https://dl.min.io/client/mc/release/linux-amd64/mc -o /usr/bin/mc && \
+    chmod +x /usr/bin/mc
+
+# Crear carpetas necesarias
+WORKDIR /app
+RUN mkdir /backups
+
+# Copiar el script de respaldo
+COPY scripts/backup.sh /app/backup.sh
+RUN chmod +x /app/backup.sh
+
+# Crear la tarea programada (Crontab)
+# Ejecuta el respaldo a las 02:00 AM todos los días
+RUN echo "0 2 * * * /app/backup.sh >> /var/log/backup.log 2>&1" > /etc/crontabs/root
+
+# Iniciar el demonio de cron en primer plano
+CMD ["crond", "-f", "-l", "2"]

@@ -1,0 +1,3 @@
+# Usar MCP para verificar compras_ebay2
+$r = Invoke-RestMethod -Uri 'https://mcp-server.xtremediagnostics.com/shell/exec?cmd=docker%20exec%20supabase-full-db-motor%20psql%20-U%20postgres%20-d%20postgres%20-c%20%22SELECT%20table_name%20FROM%20information_schema.tables%20WHERE%20table_schema%3D%27public%27%20AND%20table_name%20LIKE%20%27%25ebay%25%27%3B%22' -Method GET -Headers @{'X-API-Key'='xtreme-god-v3-8f2d9a1b4c'} -TimeoutSec 30
+Write-Host $r.stdout

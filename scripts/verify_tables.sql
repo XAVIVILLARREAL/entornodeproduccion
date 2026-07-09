@@ -1,0 +1,1 @@
+SELECT tablename FROM pg_tables WHERE scheman = 'public' ORDER BY tablename;

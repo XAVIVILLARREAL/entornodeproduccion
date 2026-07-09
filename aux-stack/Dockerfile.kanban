@@ -1,0 +1,14 @@
+FROM node:22-bookworm-slim
+
+RUN apt-get update -qq && \
+    apt-get install -y -qq --no-install-recommends git openssh-client python3 2>&1 | tail -1 && \
+    rm -rf /var/lib/apt/lists/* && \
+    npm install -g kanban --ignore-scripts 2>&1 | tail -1
+
+COPY patch-kanban.py /tmp/patch-kanban.py
+RUN python3 /tmp/patch-kanban.py && rm /tmp/patch-kanban.py
+
+EXPOSE 3484
+
+ENTRYPOINT ["kanban"]
+CMD ["--port", "3484", "--host", "0.0.0.0"]

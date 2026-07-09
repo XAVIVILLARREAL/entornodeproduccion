@@ -1,0 +1,103 @@
+=== STDOUT ===
+[SCHED] [2026-05-02 04:44:21] Próxima ejecución en 48 horas...
+[SCHED] [2026-05-02 04:52:52] ============================================================
+[SCHED] [2026-05-02 04:52:52] SCHEDULER ACTIVO - Ejecución cada 2 días
+[SCHED] [2026-05-02 04:52:52] ============================================================
+[MAIN] [2026-05-02 04:52:52] ============================================================
+[MAIN] [2026-05-02 04:52:52] EBAY SCRAPER v3.4 - FULL DETAILS + PHOTOS
+[MAIN] [2026-05-02 04:52:52] ============================================================
+[LOGIN] [2026-05-02 04:52:52] Iniciando sesión...
+[HUMAN] [2026-05-02 04:53:05] Tiempo de lectura: 6.0s
+[HUMAN] [2026-05-02 04:53:19] Tiempo de lectura: 6.6s
+[LOGIN] [2026-05-02 04:53:20] ✅ Sesión activa
+[SCRAPE] [2026-05-02 04:53:20] Navegando a historial de compras...
+[HUMAN] [2026-05-02 04:53:35] Tiempo de lectura: 6.8s
+[SCRAPE] [2026-05-02 04:53:35] 📄 Página 1...
+[SCRAPE] [2026-05-02 04:53:59]   Encontradas 0 órdenes
+[SCRAPE] [2026-05-02 04:53:59]   No hay más páginas
+[SCRAPE] [2026-05-02 04:53:59] ✅ Total extraído: 0 órdenes
+[MAIN] [2026-05-02 04:53:59] 📦 Procesando 0 compras...
+[MAIN] [2026-05-02 04:53:59] ✅ SCRAPING COMPLETADO: 0 nuevos, 0 ya existentes
+[SCHED] [2026-05-02 04:53:59] Próxima ejecución en 48 horas...
+[SCHED] [2026-05-02 04:56:49] ============================================================
+[SCHED] [2026-05-02 04:56:49] SCHEDULER ACTIVO - Ejecución cada 2 días
+[SCHED] [2026-05-02 04:56:49] ============================================================
+[MAIN] [2026-05-02 04:56:49] ============================================================
+[MAIN] [2026-05-02 04:56:49] EBAY SCRAPER v3.4 - FULL DETAILS + PHOTOS
+[MAIN] [2026-05-02 04:56:49] ============================================================
+[LOGIN] [2026-05-02 04:56:49] Iniciando sesión...
+[HUMAN] [2026-05-02 04:57:03] Tiempo de lectura: 5.2s
+[HUMAN] [2026-05-02 04:57:15] Tiempo de lectura: 5.8s
+[LOGIN] [2026-05-02 04:57:15] ✅ Sesión activa
+[SCRAPE] [2026-05-02 04:57:15] Navegando a historial de compras...
+[HUMAN] [2026-05-02 04:57:26] Tiempo de lectura: 4.9s
+[SCRAPE] [2026-05-02 04:57:26] 📄 Página 1...
+[SCRAPE] [2026-05-02 04:57:47]   Encontradas 0 órdenes
+[SCRAPE] [2026-05-02 04:57:47]   No hay más páginas
+[SCRAPE] [2026-05-02 04:57:47] ✅ Total extraído: 0 órdenes
+[MAIN] [2026-05-02 04:57:47] 📦 Procesando 0 compras...
+[MAIN] [2026-05-02 04:57:47] ✅ SCRAPING COMPLETADO: 0 nuevos, 0 ya existentes
+[SCHED] [2026-05-02 04:57:47] Próxima ejecución en 48 horas...
+[MAIN] [2026-05-04 04:57:51] ============================================================
+[MAIN] [2026-05-04 04:57:51] EBAY SCRAPER v3.4 - FULL DETAILS + PHOTOS
+[MAIN] [2026-05-04 04:57:51] ============================================================
+[LOGIN] [2026-05-04 04:57:52] Iniciando sesión...
+[HUMAN] [2026-05-04 04:58:07] Tiempo de lectura: 6.7s
+[HUMAN] [2026-05-04 04:58:20] Tiempo de lectura: 5.7s
+[LOGIN] [2026-05-04 04:58:20] ✅ Sesión activa
+[SCRAPE] [2026-05-04 04:58:20] Navegando a historial de compras...
+[HUMAN] [2026-05-04 04:58:32] Tiempo de lectura: 7.4s
+[SCRAPE] [2026-05-04 04:58:33] 📄 Página 1...
+[SCRAPE] [2026-05-04 04:58:53]   Encontradas 0 órdenes
+[SCRAPE] [2026-05-04 04:58:53]   No hay más páginas
+[SCRAPE] [2026-05-04 04:58:53] ✅ Total extraído: 0 órdenes
+[MAIN] [2026-05-04 04:58:53] 📦 Procesando 0 compras...
+[MAIN] [2026-05-04 04:58:53] ✅ SCRAPING COMPLETADO: 0 nuevos, 0 ya existentes
+[SCHED] [2026-05-04 19:42:35] ============================================================
+[SCHED] [2026-05-04 19:42:35] SCHEDULER ACTIVO - Ejecución cada 2 días
+[SCHED] [2026-05-04 19:42:35] ============================================================
+[MAIN] [2026-05-04 19:42:35] ============================================================
+[MAIN] [2026-05-04 19:42:35] EBAY SCRAPER v3.4 - FULL DETAILS + PHOTOS
+[MAIN] [2026-05-04 19:42:35] ============================================================
+[LOGIN] [2026-05-04 19:42:35] Iniciando sesión...
+[HUMAN] [2026-05-04 19:42:47] Tiempo de lectura: 5.9s
+[HUMAN] [2026-05-04 19:43:01] Tiempo de lectura: 5.8s
+[LOGIN] [2026-05-04 19:43:02] ✅ Sesión activa
+[SCRAPE] [2026-05-04 19:43:02] Navegando a historial de compras...
+[HUMAN] [2026-05-04 19:43:14] Tiempo de lectura: 4.7s
+[SCRAPE] [2026-05-04 19:43:15] 📄 Página 1...
+[SCRAPE] [2026-05-04 19:43:36]   Encontradas 0 órdenes
+[SCRAPE] [2026-05-04 19:43:36]   No hay más páginas
+[SCRAPE] [2026-05-04 19:43:36] ✅ Total extraído: 0 órdenes
+[MAIN] [2026-05-04 19:43:36] 📦 Procesando 0 compras...
+[MAIN] [2026-05-04 19:43:36] ✅ SCRAPING COMPLETADO: 0 nuevos, 0 ya existentes
+[SCHED] [2026-05-04 19:43:36] Próxima ejecución en 48 horas...
+[MAIN] [2026-05-06 19:43:40] ============================================================
+[MAIN] [2026-05-06 19:43:40] EBAY SCRAPER v3.4 - FULL DETAILS + PHOTOS
+[MAIN] [2026-05-06 19:43:40] ============================================================
+[LOGIN] [2026-05-06 19:43:41] Iniciando sesión...
+[HUMAN] [2026-05-06 19:43:53] Tiempo de lectura: 7.0s
+[HUMAN] [2026-05-06 19:44:04] Tiempo de lectura: 5.0s
+[LOGIN] [2026-05-06 19:44:04] ✅ Sesión activa
+[SCRAPE] [2026-05-06 19:44:04] Navegando a historial de compras...
+[HUMAN] [2026-05-06 19:44:17] Tiempo de lectura: 6.0s
+[SCRAPE] [2026-05-06 19:44:18] 📄 Página 1...
+[SCRAPE] [2026-05-06 19:44:40]   Encontradas 0 órdenes
+[SCRAPE] [2026-05-06 19:44:40]   No hay más páginas
+[SCRAPE] [2026-05-06 19:44:40] ✅ Total extraído: 0 órdenes
+[MAIN] [2026-05-06 19:44:40] 📦 Procesando 0 compras...
+[MAIN] [2026-05-06 19:44:40] ✅ SCRAPING COMPLETADO: 0 nuevos, 0 ya existentes
+
+=== STDERR ===
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.3 -> 26.1
+[notice] To update, run: python -m pip install --upgrade pip
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.3 -> 26.1
+[notice] To update, run: python -m pip install --upgrade pip
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.3 -> 26.1
+[notice] To update, run: python -m pip install --upgrade pip

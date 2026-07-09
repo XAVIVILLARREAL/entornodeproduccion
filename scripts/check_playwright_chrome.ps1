@@ -1,0 +1,4 @@
+$uri = 'https://mcp-server.xtremediagnostics.com/shell/exec?cmd=docker%20exec%20ebay_stealth_bot%20python3%20-c%20%22from%20playwright.sync_api%20import%20sync_playwright%3B%20pw%20%3D%20sync_playwright().start()%3B%20b%20%3D%20pw.chromium.launch()%3B%20print(b)%22'
+$r = Invoke-RestMethod -Uri $uri -Method GET -Headers @{'X-API-Key'='xtreme-god-v3-8f2d9a1b4c'} -TimeoutSec 30
+Write-Host "Playwright browsers:"
+Write-Host $r.stdout

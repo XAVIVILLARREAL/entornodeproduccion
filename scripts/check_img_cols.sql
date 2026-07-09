@@ -1,0 +1,1 @@
+SELECT column_name FROM information_schema.columns WHERE table_name = 'compras_ebay' AND column_name ~ 'img|foto|image|pic|url|photo';

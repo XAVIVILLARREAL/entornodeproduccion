@@ -1,0 +1,23 @@
+FROM node:20-slim
+
+# Install minimal dependencies
+RUN apt-get update && apt-get install -y \
+    wget \
+    ca-certificates \
+    curl \
+    gnupg \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install reasonix (canary/next version with web UI support)
+RUN npm i -g reasonix
+
+# Run setup during build — errors are visible but non-fatal
+RUN reasonix setup </dev/null 2>&1 || echo "[build] reasonix setup non-zero exit (expected if no API key at build time)"
+
+EXPOSE 7687
+
+COPY entrypoint-reasonix.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]

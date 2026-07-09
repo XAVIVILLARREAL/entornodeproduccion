@@ -1,0 +1,12 @@
+node_modules
+.git
+.github
+playwright-report
+test-results
+legacy-main
+chatwoot-repo
+core.*
+dist-erp-bridge/assets
+dist-sidecar/assets
+**/*.map
+ebay-bot-data

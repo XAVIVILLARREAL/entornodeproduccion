@@ -1,0 +1,20 @@
+FROM python:3.12-alpine
+
+# Cliente de Postgres para el endpoint /api/storage/backup-db
+RUN apk add --no-cache postgresql-client curl ca-certificates
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY pcloud_lib.py pcloud_bridge.py ./
+
+# Health check simple
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD curl -fsS http://localhost:8090/healthz || exit 1
+
+EXPOSE 8090
+
+# uvicorn con 2 workers (pCloud API es IO bound, no necesita más)
+CMD ["uvicorn", "pcloud_bridge:app", "--host", "0.0.0.0", "--port", "8090", "--workers", "2"]

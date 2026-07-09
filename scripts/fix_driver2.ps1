@@ -1,0 +1,4 @@
+$cmd = "docker exec ebay_stealth_bot python3 -c `"import sys; f=open('/app/ebay_stealth_scraper.py','r'); c=f.read(); f.close(); c=c.replace('driver = uc.Chrome(options=opciones, version_main=134)','CHROME_PATH = \`\"`/ms-playwright/chromium-1217/chrome-linux64/chrome`\"`\n        driver = uc.Chrome(options=opciones, executable_path=CHROME_PATH)'); f=open('/app/ebay_stealth_scraper.py','w'); f.write(c); f.close(); print('OK')`""
+$uri = "https://mcp-server.xtremediagnostics.com/shell/exec?cmd=" + [Uri]::EscapeDataString($cmd)
+$r = Invoke-RestMethod -Uri $uri -Method GET -Headers @{'X-API-Key'='xtreme-god-v3-8f2d9a1b4c'} -TimeoutSec 60
+Write-Host $r.stdout

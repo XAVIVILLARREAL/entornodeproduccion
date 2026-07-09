@@ -1,0 +1,3 @@
+# Ver tablas en lite db
+$r = Invoke-RestMethod -Uri 'https://mcp-server.xtremediagnostics.com/shell/exec?cmd=docker%20exec%20supabase-datos-chatwood-db-lite-1%20psql%20-U%20postgres%20-d%20postgres%20-c%20%22SELECT%20tablename%20FROM%20pg_tables%20WHERE%20schemaname%3D%27public%27%20AND%20tablename%20LIKE%20%27%25ebay%25%27%3B%22' -Method GET -Headers @{'X-API-Key'='xtreme-god-v3-8f2d9a1b4c'} -TimeoutSec 30
+Write-Host $r.stdout
